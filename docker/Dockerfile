@@ -1,4 +1,4 @@
-FROM debian:12-slim
+FROM debian:13-slim
 
 # Pinned GlobaLeaks version. Change here to upgrade; apt will fail if not found.
 ARG GLOBALEAKS_VERSION=5.0.99
@@ -15,7 +15,7 @@ RUN groupadd -r -g ${GL_GID} globaleaks && \
 RUN apt-get update -q && \
     apt-get install -y --no-install-recommends ca-certificates curl gnupg && \
     curl -sS https://deb.globaleaks.org/globaleaks.asc | gpg --dearmor -o /etc/apt/trusted.gpg.d/globaleaks.gpg && \
-    echo "deb [signed-by=/etc/apt/trusted.gpg.d/globaleaks.gpg] https://deb.globaleaks.org bookworm/" > /etc/apt/sources.list.d/globaleaks.list && \
+    echo "deb [signed-by=/etc/apt/trusted.gpg.d/globaleaks.gpg] https://deb.globaleaks.org trixie/" > /etc/apt/sources.list.d/globaleaks.list && \
     apt-get update -q && \
     apt-get install -y globaleaks=${GLOBALEAKS_VERSION} && \
     apt-get clean && \
