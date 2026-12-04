@@ -1,7 +1,7 @@
 FROM debian:13-slim
 
 # Pinned GlobaLeaks version. Change here to upgrade; apt will fail if not found.
-ARG GLOBALEAKS_VERSION=5.0.99
+ARG GLOBALEAKS_VERSION=5.0.101
 
 ENV DEBIAN_FRONTEND=noninteractive
 
